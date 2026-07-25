@@ -44,7 +44,7 @@ Aegis is a production-ready backend prototype for a **Multi-Tenant AI Gateway** 
 
 
 
-CLIENT (Frontend / Postman)
+                   CLIENT (Frontend )
                            │
                            ▼
                   Express Server (server.js)
