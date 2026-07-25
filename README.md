@@ -42,30 +42,27 @@ Aegis is a production-ready backend prototype for a **Multi-Tenant AI Gateway** 
 ---
 ##########
 
-
-       Client
+Client
              │
              ▼
-      Express Server
+      Aegis AI Gateway
+             │
+    ┌────────┼────────┐
+    │        │        │
+    ▼        ▼        ▼
+Authentication Logging Routing
+    │                 │
+    └────────┬────────┘
+             ▼
+         AI Provider
+(OpenAI / Gemini / Anthropic / Local)
              │
              ▼
- Authentication
-(Tenant ID + API Key)
+         PostgreSQL
+      (Tenant Details)
              │
              ▼
-        Controller
-             │
-             ▼
-         Services
-      ↙          ↘
- Database     AI Provider
-             (OpenAI/
-         Gemini/Anthropic/
-             Local)
-             │
-             ▼
-         Response
-
+      Response to Client
                      
 
 # Project Structure
