@@ -242,7 +242,3 @@ The project contains automated tests for
 Priyanka
 
 ---
-
-# License
-
-MIT
