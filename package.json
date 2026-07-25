@@ -1,0 +1,46 @@
+{
+  "name": "aegis",
+  "version": "1.0.0",
+  "description": "Multi-Tenant AI Gateway with intelligent provider routing, authentication, queueing and monitoring.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test tests/*.js",
+    "postinstall": "prisma generate"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "ai",
+    "gateway",
+    "multi-tenant",
+    "backend",
+    "hackathon",
+    "prisma",
+    "redis"
+  ],
+  "author": "Priyanka",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@neon/config": "^0.9.6",
+    "@neon/env": "^0.11.6",
+    "@prisma/client": "5.20.0",
+    "axios": "^1.18.1",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.6.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.11.0",
+    "prisma": "5.20.0",
+    "redis": "^6.1.0",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

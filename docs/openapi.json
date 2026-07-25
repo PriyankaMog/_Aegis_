@@ -1,0 +1,272 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Aegis AI Gateway API",
+    "description": "Production-ready Predictive SLA-Aware Multi-Tenant AI Gateway. Supports multi-provider AI routing, tenant isolation, rate limiting, queueing, and intelligent failover.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Priyanka",
+      "email": "your-email@example.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local Development Server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Gateway",
+      "description": "AI Gateway APIs"
+    },
+    {
+      "name": "Chat",
+      "description": "AI Chat APIs"
+    },
+    {
+      "name": "Tenant",
+      "description": "Tenant Management"
+    },
+    {
+      "name": "Jobs",
+      "description": "Background Jobs"
+    },
+    {
+      "name": "Health",
+      "description": "Health & Metrics"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {
+      "GatewayRequest": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "example": "Explain Redis Rate Limiting."
+          },
+          "provider": {
+            "type": "string",
+            "example": "gemini"
+          }
+        }
+      },
+      "GatewayResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "provider": {
+            "type": "string",
+            "example": "gemini"
+          },
+          "tenantId": {
+            "type": "string",
+            "example": "gold-tenant"
+          },
+          "cached": {
+            "type": "boolean",
+            "example": false
+          },
+          "latency": {
+            "type": "integer",
+            "example": 185
+          },
+          "response": {
+            "type": "string",
+            "example": "Redis uses the Token Bucket algorithm for rate limiting..."
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "responses": {
+          "200": {
+            "description": "Application is healthy"
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Application Metrics",
+        "responses": {
+          "200": {
+            "description": "Application Metrics"
+          }
+        }
+      }
+    },
+    "/api/v1/gateway/invoke": {
+      "post": {
+        "tags": [
+          "Gateway"
+        ],
+        "summary": "Invoke AI Gateway",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-tenant-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GatewayRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Gateway Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Rate Limit Exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/chat": {
+      "post": {
+        "tags": [
+          "Chat"
+        ],
+        "summary": "Chat with AI",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GatewayRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "AI Response"
+          }
+        }
+      }
+    },
+    "/api/v1/tenant": {
+      "post": {
+        "tags": [
+          "Tenant"
+        ],
+        "summary": "Create Tenant",
+        "responses": {
+          "201": {
+            "description": "Tenant Created"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Tenant"
+        ],
+        "summary": "List Tenants",
+        "responses": {
+          "200": {
+            "description": "Tenant List"
+          }
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Create Job",
+        "responses": {
+          "201": {
+            "description": "Job Created"
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{id}": {
+      "get": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Get Job Status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job Status"
+          },
+          "404": {
+            "description": "Job Not Found"
+          }
+        }
+      }
+    }
+  }
+}

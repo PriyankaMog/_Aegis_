@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  GOLD
+  SILVER
+  BRONZE
+}
+
+enum JobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Tenant {
+  id          String      @id
+  name        String
+  email       String?     @unique
+  apiKey      String      @unique
+  plan        String      @default("bronze")
+  status      String      @default("active")
+  requestCount Int        @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  lastActivity DateTime?
+
+  requestLogs RequestLog[]
+  jobs        Job[]
+  auditLogs   AuditLog[]
+}
+
+model RequestLog {
+  id             String   @id @default(cuid())
+  tenantId       String
+  tenant         Tenant   @relation(fields: [tenantId], references: [id])
+
+  correlationId  String   @unique
+  provider       String
+  promptHash     String
+  latency        Int
+  cached         Boolean  @default(false)
+  tokenUsage     Int?
+  statusCode     Int
+  createdAt      DateTime @default(now())
+}
+
+model Job {
+  id          String      @id @default(cuid())
+  tenantId    String
+  tenant      Tenant      @relation(fields: [tenantId], references: [id])
+
+  provider    String
+  prompt      String
+  response    String?
+  status      JobStatus   @default(QUEUED)
+
+  retries     Int         @default(0)
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+
+  action      String
+  details     String?
+
+  createdAt   DateTime @default(now())
+}
+
+model Provider {
+  id            String   @id @default(cuid())
+
+  name          String   @unique
+
+  healthy       Boolean  @default(true)
+
+  priority      Int
+
+  averageLatency Int
+
+  createdAt     DateTime @default(now())
+}
+
+model Idempotency {
+  id            String   @id @default(cuid())
+
+  requestKey    String   @unique
+
+  response      String
+
+  createdAt     DateTime @default(now())
+}
+
+model RateLimit {
+  id            String   @id @default(cuid())
+
+  tenantId      String
+
+  requests      Int       @default(0)
+
+  windowStart   DateTime
+
+  createdAt     DateTime  @default(now())
+}
