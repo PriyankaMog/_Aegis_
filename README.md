@@ -43,42 +43,28 @@ Aegis is a production-ready backend prototype for a **Multi-Tenant AI Gateway** 
 ##########
 
 
-
-                   CLIENT (Frontend )
-                           │
-                           ▼
-                  Express Server (server.js)
-                           │
-                           ▼
-                        Routes
-          (/tenant, /gateway, /health)
-                           │
-                           ▼
-          Authentication Middleware
-       (Checks Tenant ID & API Key)
-                           │
-                           ▼
-                     Controllers
-      (Receives request & calls services)
-                           │
-                           ▼
-                       Services
-   ┌──────────────────┬─────────────────────┐
-   │                  │                     │
-   ▼                  ▼                     ▼
-Tenant Service   Router Service      Logging & Tracing
-   │                  │                     │
-   │                  ▼                     │
-   │          Select AI Provider            │
-   │      (OpenAI/Gemini/Anthropic/Local)   │
-   │                                        │
-   ▼                                        ▼
-PostgreSQL Database                  Logs & Trace IDs
-     (Prisma ORM)
-                           │
-                           ▼
-                     Response to Client
-
+       Client
+             │
+             ▼
+      Express Server
+             │
+             ▼
+ Authentication
+(Tenant ID + API Key)
+             │
+             ▼
+        Controller
+             │
+             ▼
+         Services
+      ↙          ↘
+ Database     AI Provider
+             (OpenAI/
+         Gemini/Anthropic/
+             Local)
+             │
+             ▼
+         Response
 
                      
 
